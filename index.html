@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAL MUN — Kadıköy Anadolu Lisesi Model United Nations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-flag {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    line-height: 1.05;
+    margin-bottom: 0.3rem;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.8rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-secondary {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    padding: 0.8rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: grow 2s ease-in-out infinite;
+  }
+  @keyframes grow {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    100% { transform: scaleY(1); opacity: 0; transform-origin: top; }
+  }
+  @keyframes pulse { 0%,100% {opacity:0.5;} 50% {opacity:1;} }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.6rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+  }
+  .divider {
+    width: 60px; height: 2px;
+    background: var(--gold);
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .about-text p {
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .stat-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* BOARD */
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .board-card {
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .board-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .board-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .board-card:hover::before { transform: scaleX(1); }
+  .board-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .board-role {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+  }
+  .board-name {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+  .board-class {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* COMMITTEES */
+  .committees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .committee-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1.8rem;
+    transition: border-color 0.2s;
+    cursor: default;
+  }
+  .committee-card:hover { border-color: rgba(201,168,76,0.6); }
+  .committee-code {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .committee-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.7rem;
+  }
+  .committee-topic {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+  .committee-meta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .badge {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* SCHEDULE */
+  .schedule-alt { background: rgba(255,255,255,0.025); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-day { margin-bottom: 3rem; }
+  .timeline-date {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+  .timeline-date::before {
+    content: '';
+    position: absolute; left: -2.4rem; top: 50%; transform: translateY(-50%);
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--gold);
+  }
+  .event-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 0.8rem;
+    align-items: flex-start;
+  }
+  .event-time {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    min-width: 90px;
+    padding-top: 0.15rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .event-content { flex: 1; }
+  .event-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+  }
+  .event-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info p {
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--gold); }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+  .form-group input,
+  .form-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 0.75rem 1rem;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+  form .btn-primary { align-self: flex-start; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+  .footer-text {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.75rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+  }
+
+  /* FADE-IN ANIMATION */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KAL MUN</div>
+  <ul class="nav-links">
+    <li><a href="#hakkinda">Hakkında</a></li>
+    <li><a href="#yonetim">Yönetim</a></li>
+    <li><a href="#komiteler">Komiteler</a></li>
+    <li><a href="#program">Program</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-flag">🌐</div>
+  <p class="hero-tag">Kadıköy Anadolu Lisesi</p>
+  <h1>KAL <em>MUN</em></h1>
+  <p class="hero-subtitle">Model United Nations — 2025</p>
+  <div class="hero-buttons">
+    <a href="#komiteler" class="btn-primary">Komiteleri Keşfet</a>
+    <a href="#iletisim" class="btn-secondary">Kayıt Ol</a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Kaydır</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="hakkinda">
+  <div class="section-inner">
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <p class="section-label">Hakkımızda</p>
+        <h2>Diplomasi, <em style="font-style:italic; color:var(--gold)">tartışma</em> ve değişim.</h2>
+        <div class="divider"></div>
+        <p>KAL MUN, Kadıköy Anadolu Lisesi öğrencilerinin küresel sorunları araştırıp uluslararası diplomatların rollerine bürünerek tartışmalar yürüttüğü bir Model Birleşmiş Milletler kulübüdür.</p>
+        <p>Öğrenciler farklı ülkeleri ve bakış açılarını temsil ederek müzakere, ikna ve konsensüs oluşturma becerilerini geliştirirler. Konferanslar, gerçek BM komite formatlarını taklit eder.</p>
+        <p>Deneyim seviyesinden bağımsız olarak tüm öğrenciler memnuniyetle karşılanır; yeni üyeler için atölye çalışmaları düzenlenmektedir.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Aktif Komite</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">60+</span>
+          <span class="stat-label">Delege</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">2</span>
+          <span class="stat-label">Konferans / Yıl</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">2019</span>
+          <span class="stat-label">Kuruluş Yılı</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section id="yonetim" style="background: rgba(255,255,255,0.018);">
+  <div class="section-inner">
+    <div class="fade-up">
+      <p class="section-label">Yönetim Kurulu</p>
+      <h2>Takımımız</h2>
+      <div class="divider"></div>
+      <div class="board-grid">
+
+        <div class="board-card">
+          <div class="board-avatar">SK</div>
+          <div class="board-role">Genel Sekreter</div>
+          <div class="board-name">Selin Kaya</div>
+          <div class="board-class">11. Sınıf</div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-avatar">EY</div>
+          <div class="board-role">Genel Sekreter Yardımcısı</div>
+          <div class="board-name">Eren Yılmaz</div>
+          <div class="board-class">11. Sınıf</div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-avatar">DA</div>
+          <div class="board-role">Baş Direktör</div>
+          <div class="board-name">Defne Arslan</div>
+          <div class="board-class">10. Sınıf</div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-avatar">MK</div>
+          <div class="board-role">Direktör</div>
+          <div class="board-name">Mert Korkmaz</div>
+          <div class="board-class">10. Sınıf</div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-avatar">AÇ</div>
+          <div class="board-role">Hazine Müdürü</div>
+          <div class="board-name">Ayşe Çelik</div>
+          <div class="board-class">11. Sınıf</div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-avatar">BT</div>
+          <div class="board-role">Medya Koordinatörü</div>
+          <div class="board-name">Berk Taşkın</div>
+          <div class="board-class">10. Sınıf</div>
+        </div>
+
+        <div class="board-card">
+          <div class="board-avatar">ZD</div>
+          <div class="board-role">Danışman Öğretmen</div>
+          <div class="board-name">Zeynep Doğan</div>
+          <div class="board-class">Öğretmen</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITTEES -->
+<section id="komiteler">
+  <div class="section-inner">
+    <div class="fade-up">
+      <p class="section-label">Komiteler</p>
+      <h2>Tartışma Alanları</h2>
+      <div class="divider"></div>
+      <div class="committees-grid">
+
+        <div class="committee-card">
+          <div class="committee-code">UNSC</div>
+          <div class="committee-name">Güvenlik Konseyi</div>
+          <div class="committee-topic">Kuzey Afrika'da İnsani Kriz: Sürdürülebilir Barış İçin Uluslararası Mekanizmalar</div>
+          <div class="committee-meta">
+            <span class="badge">İleri Seviye</span>
+            <span class="badge">15 Delege</span>
+            <span class="badge">İngilizce</span>
+          </div>
+        </div>
+
+        <div class="committee-card">
+          <div class="committee-code">UNEP</div>
+          <div class="committee-name">Çevre Programı</div>
+          <div class="committee-topic">İklim Göçü: Yerinden Edilmiş Topluluklar için Hukuki Çerçeve Oluşturulması</div>
+          <div class="committee-meta">
+            <span class="badge">Orta Seviye</span>
+            <span class="badge">20 Delege</span>
+            <span class="badge">Türkçe / İngilizce</span>
+          </div>
+        </div>
+
+        <div class="committee-card">
+          <div class="committee-code">WHO</div>
+          <div class="committee-name">Dünya Sağlık Örgütü</div>
+          <div class="committee-topic">Salgın Hazırlığı: Küresel Sağlık Güvenliği Fonu'nun Yeniden Yapılandırılması</div>
+          <div class="committee-meta">
+            <span class="badge">Başlangıç</span>
+            <span class="badge">20 Delege</span>
+            <span class="badge">Türkçe</span>
+          </div>
+        </div>
+
+        <div class="committee-card">
+          <div class="committee-code">DISEC</div>
+          <div class="committee-name">Silahsızlanma Komitesi</div>
+          <div class="committee-topic">Yapay Zeka Destekli Silah Sistemleri: Etik Kullanım ve Uluslararası Denetim</div>
+          <div class="committee-meta">
+            <span class="badge">İleri Seviye</span>
+            <span class="badge">18 Delege</span>
+            <span class="badge">İngilizce</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="program" class="schedule-alt">
+  <div class="section-inner">
+    <div class="fade-up">
+      <p class="section-label">Program</p>
+      <h2>Konferans Takvimi</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+
+        <div class="timeline-day">
+          <div class="timeline-date">1. Gün — Cuma, 14 Mart 2025</div>
+          <div class="event-row">
+            <span class="event-time">09:00 – 10:00</span>
+            <div class="event-content">
+              <div class="event-title">Kayıt ve Akreditasyon</div>
+              <div class="event-desc">Okul Girişi, Spor Salonu Girişi</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">10:00 – 10:45</span>
+            <div class="event-content">
+              <div class="event-title">Açılış Töreni</div>
+              <div class="event-desc">Genel Sekreter Konuşması, Danışman Sunumu</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">11:00 – 13:00</span>
+            <div class="event-content">
+              <div class="event-title">1. Komite Oturumu</div>
+              <div class="event-desc">Genel Görüşmeler, Gündem Belirleme</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">13:00 – 14:00</span>
+            <div class="event-content">
+              <div class="event-title">Öğle Arası</div>
+              <div class="event-desc">Okul Kantini</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">14:00 – 17:00</span>
+            <div class="event-content">
+              <div class="event-title">2. Komite Oturumu</div>
+              <div class="event-desc">Müzakere, Çalışma Kağıtları</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">18:30 – 21:00</span>
+            <div class="event-content">
+              <div class="event-title">Sosyal Etkinlik — Gece Yemeği</div>
+              <div class="event-desc">Delege Bağlantı Gecesi (İsteğe Bağlı)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-day">
+          <div class="timeline-date">2. Gün — Cumartesi, 15 Mart 2025</div>
+          <div class="event-row">
+            <span class="event-time">09:00 – 09:30</span>
+            <div class="event-content">
+              <div class="event-title">Gün Başlangıcı</div>
+              <div class="event-desc">Kahvaltı, Komite Hazırlık Zamanı</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">09:30 – 12:30</span>
+            <div class="event-content">
+              <div class="event-title">3. Komite Oturumu</div>
+              <div class="event-desc">Karar Taslakları, Değişiklik Önerileri</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">12:30 – 13:30</span>
+            <div class="event-content">
+              <div class="event-title">Öğle Arası</div>
+              <div class="event-desc">Okul Kantini</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">13:30 – 16:00</span>
+            <div class="event-content">
+              <div class="event-title">4. Komite Oturumu</div>
+              <div class="event-desc">Karar Oylamaları, Kapanış Açıklamaları</div>
+            </div>
+          </div>
+          <div class="event-row">
+            <span class="event-time">16:30 – 17:30</span>
+            <div class="event-content">
+              <div class="event-title">Kapanış Töreni & Ödüller</div>
+              <div class="event-desc">En İyi Delege, Üstün Delege, Onur Belgesi</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="iletisim">
+  <div class="section-inner">
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <p class="section-label">İletişim</p>
+        <h2>Bize Ulaşın</h2>
+        <div class="divider"></div>
+        <p>Konferans hakkında sorularınız için veya kayıt olmak istiyorsanız aşağıdaki formu doldurun ya da bize doğrudan ulaşın.</p>
+        <p>Kulüp toplantıları her <strong style="color:rgba(255,255,255,0.85)">Çarşamba 16:00'da</strong> okul kütüphanesinde yapılmaktadır. Tüm öğrenciler dinlemeye davetlidir.</p>
+        <div class="contact-links">
+          <a href="mailto:kalmun@kal.k12.tr" class="contact-link">
+            <div class="contact-icon">✉</div>
+            kalmun@kal.k12.tr
+          </a>
+          <a href="https://instagram.com/kalmun" class="contact-link">
+            <div class="contact-icon">📷</div>
+            @kalmun
+          </a>
+          <a href="#" class="contact-link">
+            <div class="contact-icon">📍</div>
+            Kadıköy Anadolu Lisesi, İstanbul
+          </a>
+        </div>
+      </div>
+      <div>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label>Adınız Soyadınız</label>
+            <input type="text" placeholder="Ada Yıldız" required>
+          </div>
+          <div class="form-group">
+            <label>E-posta</label>
+            <input type="email" placeholder="ada@ornek.com" required>
+          </div>
+          <div class="form-group">
+            <label>Sınıf</label>
+            <input type="text" placeholder="10-A">
+          </div>
+          <div class="form-group">
+            <label>Mesajınız</label>
+            <textarea rows="4" placeholder="Hangi komitede yer almak istiyorsunuz? Sorularınız var mı?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" id="submit-btn">Gönder</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KAL MUN</div>
+  <div class="footer-text">
+    © 2025 Kadıköy Anadolu Lisesi Model United Nations Kulübü<br>
+    Tüm hakları saklıdır.
+  </div>
+  <div style="font-size:0.75rem; color:rgba(255,255,255,0.2);">İstanbul, Türkiye</div>
+</footer>
+
+<script>
+  // Intersection observer for fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Gönderildi ✓';
+    btn.style.background = '#2d7a4f';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Gönder';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
